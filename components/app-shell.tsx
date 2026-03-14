@@ -6,11 +6,12 @@ import { useState } from "react";
 
 const navItems = [
   { href: "/", label: "হোম" },
-  { href: "/student-verification", label: "স্টুডেন্ট ভেরিফিকেশন" },
-  { href: "/verification-result", label: "ভেরিফিকেশন রেজাল্ট" },
-  { href: "/university-database", label: "ইউনিভার্সিটি ডেটাবেস" },
-  { href: "/agent-verification", label: "এজেন্ট ভেরিফিকেশন" },
-  { href: "/government-dashboard", label: "গভর্নমেন্ট ড্যাশবোর্ড" },
+  { href: "/student-verification", label: "আবেদন যাচাই" },
+  { href: "/verification-result", label: "যাচাই ফলাফল" },
+  { href: "/university-database", label: "বিশ্ববিদ্যালয় ডেটাবেস" },
+  { href: "/agent-verification", label: "এজেন্ট যাচাই" },
+  { href: "/government-dashboard", label: "সরকারি ড্যাশবোর্ড" },
+  { href: "/finance-eligibility-dashboard", label: "আর্থিক উপযুক্ততা" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -25,14 +26,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         }`}
       >
         <div className="rounded-[1.75rem] bg-[linear-gradient(135deg,#0f766e,#134e4a)] p-5 text-white">
-          <p className="text-sm uppercase tracking-[0.32em] text-teal-100">Bangladesh GovTech</p>
+          <p className="text-sm uppercase tracking-[0.32em] text-teal-100">বাংলাদেশ গভটেক</p>
           <h1 className="mt-3 text-2xl font-semibold leading-tight">
             জাতীয় ভর্তি যাচাই
             <br />
             ও ইন্টেলিজেন্স প্ল্যাটফর্ম
           </h1>
           <p className="mt-3 text-sm leading-7 text-teal-50/85">
-            বিদেশি ভর্তি নথি, বিশ্ববিদ্যালয় ও এজেন্ট রিস্ক স্ক্রিনিংয়ের জন্য presentation-ready MVP।
+            বিদেশি ভর্তি নথি যাচাই, ঝুঁকি বিশ্লেষণ এবং প্রাথমিক আর্থিক উপযুক্ততা রিভিউয়ের জন্য presentation-ready demo platform।
           </p>
         </div>
 
@@ -81,8 +82,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             মেনু
           </button>
           <div className="text-right">
-            <p className="text-xs uppercase tracking-[0.28em] text-slate-400">National Platform</p>
-            <p className="text-sm font-medium text-slate-900">Bangla-first MVP</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-slate-400">জাতীয় প্ল্যাটফর্ম</p>
+            <p className="text-sm font-medium text-slate-900">Bangla-first ডেমো</p>
           </div>
         </header>
 

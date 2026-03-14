@@ -1,40 +1,50 @@
-import { verificationCases } from "@/lib/mock-data";
+import Link from "next/link";
+import { RiskBadge } from "@/components/risk-badge";
+import { StatusBadge } from "@/components/status-badge";
+import { getRecentApplications } from "@/lib/mock-data";
 
-const previewCases = verificationCases.slice(0, 4);
+const previewCases = getRecentApplications(4);
 
 export function DashboardPreview() {
   return (
     <div className="glass-panel rounded-[2rem] p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm uppercase tracking-[0.28em] text-slate-400">Live control room</p>
-          <h2 className="mt-2 text-2xl font-semibold text-slate-950">Monitoring Snapshot</h2>
+          <p className="text-sm uppercase tracking-[0.28em] text-slate-400">লাইভ মনিটরিং</p>
+          <h2 className="mt-2 text-2xl font-semibold text-slate-950">সাম্প্রতিক আবেদন</h2>
         </div>
         <div className="rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-700">
-          Sync Active
+          সিঙ্ক সক্রিয়
         </div>
       </div>
 
       <div className="mt-6 grid gap-3">
-        {previewCases.map((item, index) => (
-          <div
+        {previewCases.map((item) => (
+          <Link
             key={item.id}
-            className="rounded-2xl border border-white/70 bg-white/85 p-4"
-            style={{ animationDelay: `${index * 80}ms` }}
+            href={`/verification-result?id=${item.id}`}
+            className="rounded-2xl border border-white/70 bg-white/85 p-4 transition hover:-translate-y-0.5"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm text-slate-500">{item.id}</p>
                 <h3 className="text-base font-medium text-slate-900">{item.studentName}</h3>
               </div>
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">
-                Risk {item.riskScore}
-              </span>
+              <StatusBadge variant={item.verificationStatus}>
+                {item.verificationStatus === "verified"
+                  ? "যাচাইকৃত"
+                  : item.verificationStatus === "suspicious"
+                    ? "সন্দেহজনক"
+                    : "রিভিউ প্রয়োজন"}
+              </StatusBadge>
             </div>
             <p className="mt-2 text-sm text-slate-600">
               {item.universityName} • {item.country}
             </p>
-          </div>
+            <div className="mt-3">
+              <RiskBadge score={item.riskScore} />
+            </div>
+          </Link>
         ))}
       </div>
     </div>

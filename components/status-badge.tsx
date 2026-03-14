@@ -4,6 +4,7 @@ const badgeStyles = {
   needs_review: "bg-amber-100 text-amber-700",
   monitored: "bg-sky-100 text-sky-700",
   caution: "bg-amber-100 text-amber-700",
+  neutral: "bg-slate-100 text-slate-700",
 } as const;
 
 export function StatusBadge({

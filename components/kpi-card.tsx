@@ -10,10 +10,12 @@ export function KpiCard({
   label,
   value,
   tone = "teal",
+  helper,
 }: {
   label: string;
   value: string;
   tone?: keyof typeof toneClasses;
+  helper?: string;
 }) {
   return (
     <div
@@ -21,6 +23,7 @@ export function KpiCard({
     >
       <p className="text-sm text-slate-500">{label}</p>
       <h3 className="mt-3 text-3xl font-semibold tracking-tight">{value}</h3>
+      {helper ? <p className="mt-2 text-sm text-slate-500">{helper}</p> : null}
     </div>
   );
 }
