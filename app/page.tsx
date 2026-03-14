@@ -1,65 +1,100 @@
-import Image from "next/image";
+import { DashboardPreview } from "@/components/dashboard-preview";
+import { KpiCard } from "@/components/kpi-card";
+import { SectionCard } from "@/components/section-card";
+import { StatusBadge } from "@/components/status-badge";
+import { getDashboardStats, getRecentCases, universities } from "@/lib/mock-data";
 
-export default function Home() {
+const stats = getDashboardStats();
+const recentCases = getRecentCases(5);
+const featuredUniversities = universities.slice(0, 4);
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-8">
+      <section className="hero-panel overflow-hidden">
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.95fr]">
+          <div className="space-y-5">
+            <StatusBadge variant="verified">জাতীয় শিক্ষা গোয়েন্দা সিস্টেম</StatusBadge>
+            <div className="space-y-4">
+              <h1 className="max-w-3xl text-4xl font-semibold leading-tight text-slate-950 md:text-5xl">
+                বিদেশি ভর্তি যাচাইয়ের জন্য বাংলাদেশ-কেন্দ্রিক স্মার্ট সিদ্ধান্ত সহায়ক প্ল্যাটফর্ম
+              </h1>
+              <p className="max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
+                ভর্তি চিঠি, বিশ্ববিদ্যালয় এবং এডুকেশন এজেন্টের ঝুঁকি একসাথে বিশ্লেষণ করে দ্রুত
+                সরকারি সিদ্ধান্ত নিতে এই MVP ড্যাশবোর্ড প্রস্তুত করা হয়েছে।
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <KpiCard label="মোট যাচাই" value={stats.totalVerifications.toLocaleString("en-US")} tone="teal" />
+              <KpiCard label="যাচাইকৃত বিশ্ববিদ্যালয়" value={stats.verifiedUniversities.toString()} tone="emerald" />
+              <KpiCard label="ফ্ল্যাগড এজেন্ট" value={stats.flaggedAgents.toString()} tone="amber" />
+            </div>
+          </div>
+          <DashboardPreview />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+        <SectionCard
+          title="সাম্প্রতিক যাচাই অনুরোধ"
+          description="সর্বশেষ কেসগুলোর অবস্থা এক নজরে"
+        >
+          <div className="space-y-3">
+            {recentCases.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col gap-3 rounded-2xl border border-white/70 bg-white/80 p-4 md:flex-row md:items-center md:justify-between"
+              >
+                <div>
+                  <p className="text-sm text-slate-500">{item.id}</p>
+                  <h3 className="text-lg font-medium text-slate-900">{item.studentName}</h3>
+                  <p className="text-sm text-slate-600">
+                    {item.universityName} • {item.country}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <StatusBadge variant={item.verificationStatus}>{item.verificationLabelBn}</StatusBadge>
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-600">
+                    ঝুঁকি স্কোর {item.riskScore}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </SectionCard>
+
+        <SectionCard
+          title="বিশ্ববিদ্যালয় ইন্টেলিজেন্স"
+          description="সরকারি অগ্রাধিকার তালিকার নমুনা"
+        >
+          <div className="space-y-3">
+            {featuredUniversities.map((university) => (
+              <div
+                key={university.id}
+                className="rounded-2xl border border-white/70 bg-white/85 p-4"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-lg font-medium text-slate-900">{university.name}</h3>
+                    <p className="text-sm text-slate-600">
+                      {university.country} • {university.city}
+                    </p>
+                  </div>
+                  <StatusBadge variant={university.status}>{university.statusLabelBn}</StatusBadge>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 text-sm text-slate-600">
+                  <span className="rounded-full bg-slate-100 px-3 py-1">
+                    র‍্যাংকিং {university.globalRank}
+                  </span>
+                  <span className="rounded-full bg-slate-100 px-3 py-1">
+                    পার্টনারশিপ {university.partnershipLevelBn}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </SectionCard>
+      </section>
     </div>
   );
 }
